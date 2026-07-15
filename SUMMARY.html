@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LLM Speedrun Summary</title>
+    <style>
+        body{
+            font-family:Arial,Helvetica,sans-serif;
+            margin:40px;
+            line-height:1.6;
+        }
+        h1{
+            color:#1f4e79;
+        }
+        table{
+            border-collapse:collapse;
+            width:100%;
+            margin-top:20px;
+        }
+        th,td{
+            border:1px solid #ccc;
+            padding:10px;
+            text-align:left;
+        }
+        th{
+            background:#f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>2,000 Step LLM Speedrun Summary</h1>
+
+<h2>Objective</h2>
+
+<p>
+Improve the provided GPT baseline while staying within the assignment constraints
+of 2,000 optimization steps and fewer than 2 million parameters.
+</p>
+
+<h2>Experiments</h2>
+
+<table>
+
+<tr>
+<th>Experiment</th>
+<th>Change</th>
+<th>BPB</th>
+<th>Outcome</th>
+</tr>
+
+<tr>
+<td>Baseline</td>
+<td>Original implementation</td>
+<td>2.3718</td>
+<td>Best</td>
+</tr>
+
+<tr>
+<td>Experiment 1</td>
+<td>AdamW + Weight Tying + Gradient Clipping</td>
+<td>2.3962</td>
+<td>Rejected</td>
+</tr>
+
+<tr>
+<td>Experiment 2</td>
+<td>Weight Tying Only</td>
+<td>2.4122</td>
+<td>Rejected</td>
+</tr>
+
+<tr>
+<td>Experiment 3</td>
+<td>Cosine Learning Rate Scheduler</td>
+<td>2.6768</td>
+<td>Rejected</td>
+</tr>
+
+</table>
+
+<h2>Final Model</h2>
+
+<p>
+The original baseline checkpoint was selected because it achieved the lowest
+development BPB among all tested configurations.
+</p>
+
+<h2>Human vs AI Contribution</h2>
+
+<ul>
+<li>Human: Selected experiments, interpreted results, compared BPB values, and chose the final checkpoint.</li>
+<li>AI Assistance: Assisted with environment setup, debugging, code review, and drafting documentation.</li>
+</ul>
+
+<h2>Conclusion</h2>
+
+<p>
+Multiple optimization strategies were evaluated under the fixed training budget.
+Although several reasonable modifications were tested, none outperformed the
+baseline. The final submission therefore uses the baseline checkpoint together
+with documented experimental analysis.
+</p>
+
+</body>
+</html>
